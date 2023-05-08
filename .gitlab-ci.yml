@@ -26,7 +26,7 @@ package:
     # build pkg via chrootbuild
     - export PKG=${PWD##*/}
     - cd ..
-    - sudo chrootbuild -cfp $PKG
+    - sudo chrootbuild -cp $PKG
     - mv -v ./*.pkg.tar.* $PKG
   artifacts:
     paths:
