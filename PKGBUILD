@@ -25,6 +25,7 @@ pkgver() {
 
 prepare() {
   cd "$srcdir/$pkgname"
+  export CARGO_HOME="$srcdir/cargo-home"
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --target "$CARCH-unknown-linux-gnu"
 
@@ -35,6 +36,7 @@ prepare() {
 }
 
 build() {
+  export CARGO_HOME="$srcdir/cargo-home"
   export RUSTUP_TOOLCHAIN=stable
   arch-meson "$pkgname" build
   meson compile -C build
