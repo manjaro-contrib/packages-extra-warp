@@ -3,7 +3,7 @@
 # Contributor: Rafael Fontenelle <rafaelff@gnome.org>
 
 pkgname=warp
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc="Fast and secure file transfer"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ makedepends=('cargo' 'git' 'itstool' 'meson')
 checkdepends=('appstream' 'appstream-glib')
 optdepends=('yelp: View help')
 options=('!lto')
-_commit=4609d449c3df7f4785e30d573a9f00fdf1b62b9f  # tags/v0.6.0^0
+_commit=9e90bee601f498206af0437b513c992a95628eee  # tags/v0.6.1^0
 source=("git+https://gitlab.gnome.org/World/warp.git#commit=$_commit")
 sha256sums=('SKIP')
 
