@@ -3,7 +3,7 @@
 # Contributor: Rafael Fontenelle <rafaelff@gnome.org>
 
 pkgname=warp
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 pkgdesc="Fast and secure file transfer"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ makedepends=('cargo' 'git' 'itstool' 'meson')
 checkdepends=('appstream' 'appstream-glib')
 optdepends=('yelp: View help')
 options=('!lto')
-_commit=9e90bee601f498206af0437b513c992a95628eee  # tags/v0.6.1^0
+_commit=1daa60691aa1a697acaff55450dcccb085023fc7  # tags/v0.6.2^0
 source=("git+https://gitlab.gnome.org/World/warp.git#commit=$_commit")
 sha256sums=('SKIP')
 
@@ -31,7 +31,7 @@ prepare() {
 
   # Temporary solution to the binary name conflict
   # https://www.yesodweb.com/book/web-application-interface
-  # https://bugs.archlinux.org/task/76026
+  # https://gitlab.archlinux.org/archlinux/packaging/packages/haskell-wai-app-static/-/issues/1
   sed -i 's|warp %u|warp-share %u|g' data/app.drey.Warp.desktop.in.in
 }
 
