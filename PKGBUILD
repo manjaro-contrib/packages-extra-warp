@@ -4,7 +4,7 @@
 
 pkgname=warp
 pkgver=0.6.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Fast and secure file transfer"
 arch=('x86_64' 'aarch64')
 url="https://apps.gnome.org/Warp"
@@ -13,18 +13,18 @@ depends=('libadwaita')
 makedepends=('cargo' 'git' 'itstool' 'meson')
 checkdepends=('appstream' 'appstream-glib')
 optdepends=('yelp: View help')
-options=('!lto')
 _commit=1daa60691aa1a697acaff55450dcccb085023fc7  # tags/v0.6.2^0
 source=("git+https://gitlab.gnome.org/World/warp.git#commit=$_commit")
 sha256sums=('SKIP')
 
 pkgver() {
-  cd "$srcdir/$pkgname"
+  cd "$pkgname"
   git describe --tags | sed 's/^v//;s/-/+/g'
 }
 
 prepare() {
-  cd "$srcdir/$pkgname"
+  cd "$pkgname"
+  CFLAGS+=" -ffat-lto-objects"
   export CARGO_HOME="$srcdir/cargo-home"
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --target "$CARCH-unknown-linux-gnu"
@@ -47,7 +47,7 @@ check() {
 }
 
 package() {
-  meson install -C build --destdir "$pkgdir"
+  meson install -C build --no-rebuild --destdir "$pkgdir"
 
   mv "$pkgdir/usr/bin/warp" "$pkgdir/usr/bin/warp-share"
 }
