@@ -11,11 +11,10 @@ url="https://apps.gnome.org/Warp"
 license=('GPL-3.0-or-later')
 depends=('gst-plugins-bad' 'libadwaita')
 makedepends=('cargo' 'git' 'itstool' 'meson')
-checkdepends=('appstream')
 optdepends=('yelp: View help')
 _commit=ce2e235adc5e27a7249af01a3b41193434725571  # tags/v0.7.0^0
 source=("git+https://gitlab.gnome.org/World/warp.git#commit=$_commit")
-sha256sums=('SKIP')
+sha256sums=('69276b052c89cffe0cedb108431d3aa6983b7697744348743b62c7c20750ccad')
 
 pkgver() {
   cd "$pkgname"
@@ -24,7 +23,6 @@ pkgver() {
 
 prepare() {
   cd "$pkgname"
-  CFLAGS+=" -ffat-lto-objects"
   export CARGO_HOME="$srcdir/cargo-home"
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --target "$CARCH-unknown-linux-gnu"
@@ -36,6 +34,7 @@ prepare() {
 }
 
 build() {
+  CFLAGS+=" -ffat-lto-objects"
   export CARGO_HOME="$srcdir/cargo-home"
   export RUSTUP_TOOLCHAIN=stable
   arch-meson "$pkgname" build
